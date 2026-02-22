@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeritageTree</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header>
+        <h1>HeritageTree</h1>
+        <div id="userInfo"></div>
+      </header>
+
+      <section id="authPanel" class="card auth-card">
+        <h2>Вход / Регистрация</h2>
+        <div class="row">
+          <input id="email" type="email" placeholder="E-mail" />
+          <input id="password" type="password" placeholder="Пароль (мин. 6)" />
+        </div>
+        <div class="row">
+          <button id="registerBtn">Создать аккаунт</button>
+          <button id="loginBtn" class="secondary">Войти</button>
+        </div>
+        <p class="hint">У каждого пользователя — свое отдельное семейное дерево.</p>
+      </section>
+
+      <section id="treePanel" class="hidden">
+        <div class="toolbar card">
+          <h2>Моё семейное дерево</h2>
+          <div class="row wrap">
+            <input id="fullName" placeholder="ФИО" />
+            <input id="birthDate" type="date" />
+            <select id="gender">
+              <option value="">Пол</option>
+              <option value="male">Мужской</option>
+              <option value="female">Женский</option>
+              <option value="other">Другой</option>
+            </select>
+            <input id="photoUrl" placeholder="URL фото (опционально)" />
+            <button id="addPersonBtn">Добавить человека</button>
+          </div>
+
+          <div class="row wrap relation-builder">
+            <select id="fromPerson"></select>
+            <select id="relationType">
+              <option value="parent">Родитель</option>
+              <option value="child">Ребенок</option>
+              <option value="spouse">Супруг(а)</option>
+              <option value="sibling">Брат/сестра</option>
+            </select>
+            <select id="toPerson"></select>
+            <button id="addRelationBtn" class="secondary">Добавить связь</button>
+            <button id="logoutBtn" class="danger">Выйти</button>
+          </div>
+        </div>
+
+        <div class="workspace card">
+          <svg id="linkLayer"></svg>
+          <div id="canvas"></div>
+        </div>
+      </section>
+    </div>
+
+    <template id="personCardTemplate">
+      <article class="person-card" draggable="true">
+        <button class="delete-btn" title="Удалить">×</button>
+        <img class="avatar" src="" alt="avatar" />
+        <h3></h3>
+        <p class="meta"></p>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
